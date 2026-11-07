@@ -75,6 +75,8 @@
 		C1D0B62929848A460098D215 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D0B62829848A460098D215 /* SettingsView.swift */; };
 		C1D0B62C29848BEB0098D215 /* Image.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D0B62B29848BEB0098D215 /* Image.swift */; };
 		E93BA06224A29C9C00C5D7E6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E93BA06124A29C9C00C5D7E6 /* Assets.xcassets */; };
+		77AE9169FDB14363BA2FE7D9 /* LoopAlgorithm in Frameworks */ = {isa = PBXBuildFile; productRef = 52124FA5134042B698207CC5 /* LoopAlgorithm */; };
+
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -232,6 +234,7 @@
 			files = (
 				C124239D2A58771A00EAC89E /* TidepoolKit in Frameworks */,
 				A9DAAD5B22E7E6BE00E76C9F /* LoopKit.framework in Frameworks */,
+				77AE9169FDB14363BA2FE7D9 /* LoopAlgorithm in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -524,6 +527,7 @@
 			name = TidepoolServiceKit;
 			packageProductDependencies = (
 				C124239C2A58771A00EAC89E /* TidepoolKit */,
+				52124FA5134042B698207CC5 /* LoopAlgorithm */,
 			);
 			productName = TidepoolServiceKit;
 			productReference = A9DAACFF22E7987800E76C9F /* TidepoolServiceKit.framework */;
@@ -650,6 +654,7 @@
 			mainGroup = A9DAACD522E7978800E76C9F;
 			packageReferences = (
 				C124239B2A58771A00EAC89E /* XCRemoteSwiftPackageReference "TidepoolKit" */,
+				3CC8EC96CCF84A5F81BD9F45 /* XCLocalSwiftPackageReference "../LoopAlgorithm" */,
 			);
 			productRefGroup = A9DAACE022E7978800E76C9F /* Products */;
 			projectDirPath = "";
@@ -1591,11 +1596,23 @@
 		};
 /* End XCRemoteSwiftPackageReference section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		3CC8EC96CCF84A5F81BD9F45 /* XCLocalSwiftPackageReference "../LoopAlgorithm" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../LoopAlgorithm;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		C124239C2A58771A00EAC89E /* TidepoolKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = C124239B2A58771A00EAC89E /* XCRemoteSwiftPackageReference "TidepoolKit" */;
 			productName = TidepoolKit;
+		};
+		52124FA5134042B698207CC5 /* LoopAlgorithm */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3CC8EC96CCF84A5F81BD9F45 /* XCLocalSwiftPackageReference "../LoopAlgorithm" */;
+			productName = LoopAlgorithm;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

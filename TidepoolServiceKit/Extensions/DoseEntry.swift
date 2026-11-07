@@ -356,7 +356,7 @@ extension DoseEntry {
     ///
     /// - Parameter basalHistory: The history of basal schedule values to apply. Only schedule values overlapping the dose should be included.
     /// - Returns: An array of annotated doses
-    fileprivate func annotated(with basalHistory: [AbsoluteScheduleValue<Double>]) -> [DoseEntry] {
+    fileprivate func annotated(with basalHistory: [LoopKit.AbsoluteScheduleValue<Double>]) -> [DoseEntry] {
 
         guard type == .tempBasal || type == .suspend, !basalHistory.isEmpty else {
             return [self]
@@ -436,7 +436,7 @@ extension Collection where Element == DoseEntry {
     ///
     /// - Parameter basalHistory: A history of basal rates covering the timespan of these doses.
     /// - Returns: An array of annotated dose entries
-    public func annotated(with basalHistory: [AbsoluteScheduleValue<Double>]) -> [DoseEntry] {
+    public func annotated(with basalHistory: [LoopKit.AbsoluteScheduleValue<Double>]) -> [DoseEntry] {
         var annotatedDoses: [DoseEntry] = []
 
         for dose in self {
@@ -455,7 +455,7 @@ extension Collection where Element == DoseEntry {
     /// - Returns: An array of doses, with the automation flag set based on automation history. Doses will be split if the automation state changes mid-dose.
 
     public func overlayAutomationHistory(
-        _ automationHistory: [AbsoluteScheduleValue<Bool>]
+        _ automationHistory: [LoopKit.AbsoluteScheduleValue<Bool>]
     ) -> [DoseEntry] {
 
         guard count > 0 else {
@@ -468,7 +468,7 @@ extension Collection where Element == DoseEntry {
 
         // Assume automation if doses start before automationHistory
         if let firstAutomation = automation.first, firstAutomation.startDate > first!.startDate {
-            automation.insert(AbsoluteScheduleValue(startDate: first!.startDate, endDate: firstAutomation.startDate, value: true), at: 0)
+            automation.insert(LoopKit.AbsoluteScheduleValue(startDate: first!.startDate, endDate: firstAutomation.startDate, value: true), at: 0)
         }
 
         // Overlay automation periods
