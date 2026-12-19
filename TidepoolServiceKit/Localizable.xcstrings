@@ -597,6 +597,9 @@
         }
       }
     },
+    "Tidepool receives your workouts. If you donate your Tidepool data to research, they are included." : {
+      "comment" : "What Tidepool does with exercise data, shown with the exercise data setting"
+    },
     "Tidepool Service Authorization" : {
       "comment" : "The title for an alert generated when TidepoolService is no longer authorized.",
       "localizations" : {
